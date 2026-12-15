@@ -2,6 +2,10 @@
 
 draw.io のノードや矢印に書いた Markdown（画像つき）を、マウスを乗せるだけでポップアップ表示する Web Component です。
 
+[![npm](https://img.shields.io/npm/v/drawio-md-popover)](https://www.npmjs.com/package/drawio-md-popover)
+
+**デモ**: https://natsuto-kun.github.io/drawio-md-popover/
+
 ```html
 <drawio-md src="./architecture.drawio.svg"></drawio-md>
 
