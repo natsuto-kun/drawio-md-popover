@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" width="340" height="120" font-family="Helvetica, sans-serif" font-size="11">
+  <rect width="340" height="120" rx="8" fill="#f6f8fb"/>
+  <defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3c4a5e"/></marker></defs>
+  <g text-anchor="middle" fill="#1d2633">
+    <rect x="12" y="40" width="68" height="32" rx="16" fill="#e3e8f0"/><text x="46" y="60">pending</text>
+    <rect x="98" y="40" width="68" height="32" rx="16" fill="#dae8fc"/><text x="132" y="60">paid</text>
+    <rect x="184" y="40" width="68" height="32" rx="16" fill="#d5e8d4"/><text x="218" y="60">shipped</text>
+    <rect x="270" y="40" width="58" height="32" rx="16" fill="#fff2cc"/><text x="299" y="60">done</text>
+    <rect x="98" y="88" width="68" height="24" rx="12" fill="#f8cecc"/><text x="132" y="104">canceled</text>
+  </g>
+  <g stroke="#3c4a5e" stroke-width="1.4" fill="none" marker-end="url(#m)">
+    <path d="M80 56H96"/><path d="M166 56H182"/><path d="M252 56H268"/><path d="M46 72V100H96"/>
+  </g>
+  <text x="170" y="24" text-anchor="middle" fill="#5b6576">注文ステータスの遷移</text>
+</svg>

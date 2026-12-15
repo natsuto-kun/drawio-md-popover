@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>drawio-md-popover デモ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="band hero">
+    <div class="wrap">
+      <div class="hero-head">
+        <div>
+          <h1>drawio-md-popover</h1>
+          <p class="lead">draw.io のノードや矢印に書いた Markdown（画像つき）を、マウスを乗せるだけでポップアップ表示する Web Component です。</p>
+        </div>
+        <div class="controls" role="group" aria-label="表示の設定">
+          <div class="seg" role="radiogroup" aria-label="開き方">
+            <span class="seg-label">開き方</span>
+            <button type="button" role="radio" aria-checked="true" data-trigger="hover">ホバー</button>
+            <button type="button" role="radio" aria-checked="false" data-trigger="click">クリック</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="配色">
+            <span class="seg-label">配色</span>
+            <button type="button" role="radio" aria-checked="true" data-scheme="">自動</button>
+            <button type="button" role="radio" aria-checked="false" data-scheme="light">ライト</button>
+            <button type="button" role="radio" aria-checked="false" data-scheme="dark">ダーク</button>
+          </div>
+          <label class="check"><input type="checkbox" id="badges" checked /> 目印を表示</label>
+        </div>
+      </div>
+
+      <figure class="sheet main-sheet">
+        <figcaption class="sheet-bar">
+          <span class="file">architecture.drawio.svg</span>
+          <span class="hint" id="hint">ノードや矢印にマウスを乗せてください（タップ・Tab キーでも開きます）</span>
+          <a class="to-example" href="#example">記入例を見る</a>
+        </figcaption>
+        <drawio-md id="arch" class="demo-diagram" src="diagrams/architecture.drawio.svg"></drawio-md>
+      </figure>
+      <ul class="legend">
+        <li><b>インライン Markdown</b>：API Gateway・認証サービス・Redis など（<code>md</code>）</li>
+        <li><b>外部ファイル</b>：注文サービス（<code>md-src="docs/order-service.md"</code>）</li>
+        <li><b>draw.io 標準ノート</b>：CDN（<code>note</code>、HTML）</li>
+        <li><b>矢印</b>：Gateway → 注文サービスの「REST」</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="band example" id="example" aria-labelledby="example-title">
+    <div class="wrap">
+      <h2 id="example-title">記入例：上の図は、こう書いて作っています</h2>
+      <p class="sub">図の中のノードを選ぶと、draw.io に書いた内容がそのまま表示されます。上の図でポップアップを開いても切り替わります。</p>
+
+      <div class="ex-grid">
+        <article class="ex-card">
+          <h3><span class="num">1</span>draw.io の「データを編集」に書く</h3>
+          <div class="chips" id="ex-chips" role="tablist" aria-label="ノードを選ぶ"></div>
+          <div class="dialog" aria-live="polite">
+            <div class="dialog-bar">データを編集 <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>M</kbd></div>
+            <dl class="dialog-meta">
+              <dt>ID</dt><dd><code id="ex-id"></code></dd>
+              <dt>ラベル</dt><dd id="ex-label"></dd>
+            </dl>
+            <div class="prop">
+              <div class="prop-head">
+                <span class="prop-name" id="ex-prop"></span>
+                <span class="prop-kind" id="ex-kind"></span>
+              </div>
+              <pre class="prop-value"><code id="ex-value"></code></pre>
+            </div>
+            <div class="prop" id="ex-file" hidden>
+              <div class="prop-head">
+                <span class="prop-name" id="ex-file-name"></span>
+                <span class="prop-kind">読み込まれるファイルの中身</span>
+              </div>
+              <pre class="prop-value"><code id="ex-file-value"></code></pre>
+            </div>
+          </div>
+          <p class="ex-note" id="ex-note"></p>
+        </article>
+
+        <article class="ex-card">
+          <h3><span class="num">2</span>SVG で書き出して、HTML に置く</h3>
+          <p class="ex-step">「ファイル → エクスポート → SVG」で <b>図のコピーを含める</b> をオン、<b>最適化</b> をオフにして書き出します。</p>
+          <div class="tabs" role="tablist" aria-label="組み込み方">
+            <button type="button" role="tab" aria-selected="true" aria-controls="tab-html" id="t-html">HTML だけ</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-vite" id="t-vite">Vite / npm</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-react" id="t-react">React</button>
+          </div>
+          <div class="code" role="tabpanel" id="tab-html" aria-labelledby="t-html"><button type="button" class="copy" data-copy="code-html">コピー</button>
+<pre><code id="code-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;body&gt;
+  &lt;h1&gt;ECサイト構成&lt;/h1&gt;
+
+  &lt;drawio-md src="diagrams/architecture.drawio.svg"&gt;&lt;/drawio-md&gt;
+
+  &lt;!-- npm run build で作った dist/ のファイル --&gt;
+  &lt;script type="module" src="vendor/drawio-md-popover.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+          <div class="code" role="tabpanel" id="tab-vite" aria-labelledby="t-vite" hidden><button type="button" class="copy" data-copy="code-vite">コピー</button>
+<pre><code id="code-vite">// main.ts
+import 'drawio-md-popover';
+
+// index.html
+// &lt;drawio-md src="/diagrams/architecture.drawio.svg"&gt;&lt;/drawio-md&gt;
+//
+// 図・画像・md は public/diagrams/ に置く</code></pre></div>
+          <div class="code" role="tabpanel" id="tab-react" aria-labelledby="t-react" hidden><button type="button" class="copy" data-copy="code-react">コピー</button>
+<pre><code id="code-react">'use client';
+import 'drawio-md-popover';
+
+export function Architecture() {
+  return (
+    &lt;drawio-md
+      src="/diagrams/architecture.drawio.svg"
+      trigger="hover"
+    /&gt;
+  );
+}</code></pre></div>
+
+          <h3 class="tree-title"><span class="num">3</span>ファイルを置く</h3>
+          <pre class="tree"><code>public/
+└─ diagrams/
+   ├─ architecture.drawio.svg   <span class="c">← 書き出した図</span>
+   ├─ images/
+   │  ├─ auth-flow.svg         <span class="c">← ![](images/auth-flow.svg)</span>
+   │  └─ cache-hit.png
+   └─ docs/
+      └─ order-service.md      <span class="c">← md-src で指定</span></code></pre>
+          <p class="ex-note">Markdown 内の相対パスは、<b>SVG ファイルの場所</b> が基準です。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="patterns-title">
+    <div class="wrap">
+      <h2 id="patterns-title">ほかの読み込み方も同じように動きます</h2>
+      <div class="grid2">
+        <article class="card">
+          <h3>圧縮された XML</h3>
+          <p>古い draw.io や設定によっては、図のデータが deflate + base64 で圧縮されています。ブラウザ標準の <code>DecompressionStream</code> で展開するので、追加のライブラリは不要です。</p>
+          <figure class="sheet"><drawio-md class="demo-diagram" src="diagrams/pipeline.drawio.svg" placement="bottom"></drawio-md></figure>
+          <pre><code>&lt;drawio-md src="pipeline.drawio.svg"&gt;&lt;/drawio-md&gt;</code></pre>
+        </article>
+        <article class="card">
+          <h3>SVG と .drawio を別ファイルで</h3>
+          <p>「図のコピーを含める」をオフにして書き出した SVG でも、元の <code>.drawio</code> を <code>xml-src</code> で渡せば紐付けられます。</p>
+          <figure class="sheet"><drawio-md class="demo-diagram" src="diagrams/datamodel.svg" xml-src="diagrams/datamodel.drawio" placement="bottom"></drawio-md></figure>
+          <pre><code>&lt;drawio-md src="datamodel.svg"
+           xml-src="datamodel.drawio"&gt;&lt;/drawio-md&gt;</code></pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tinted" aria-labelledby="try-title">
+    <div class="wrap">
+      <h2 id="try-title">自分の図で試す</h2>
+      <div class="try">
+        <div class="steps">
+          <ol>
+            <li>draw.io でノードを選び、<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>M</kbd>（データを編集）で <code>md</code> プロパティを追加して Markdown を書く</li>
+            <li>「ファイル → エクスポート → SVG」で、<b>図のコピーを含める</b>（Include a copy of my diagram）をオンにして書き出す</li>
+            <li>書き出した <code>.svg</code> を右の枠にドロップ</li>
+          </ol>
+          <p class="note">「最適化」をオンにすると、セルの ID（<code>data-cell-id</code>）が消えてポップアップを紐付けられません。オフにするか「セルのメタデータを埋め込む」をオンにしてください。図のデータを含めずに書き出した場合は、<code>.svg</code> と <code>.drawio</code> を一緒にドロップしてください。</p>
+        </div>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".svg,.drawio,.xml" multiple />
+          <span class="drop-title">ここに .svg をドロップ</span>
+          <span class="drop-sub">またはクリックしてファイルを選択</span>
+        </label>
+      </div>
+      <p class="drop-msg" id="drop-msg" role="status"></p>
+      <figure class="sheet custom-sheet" id="custom-sheet" hidden>
+        <figcaption class="sheet-bar"><span class="file" id="custom-name"></span><span class="hint" id="custom-count"></span></figcaption>
+        <drawio-md id="custom" class="demo-diagram"></drawio-md>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="usage-title">
+    <div class="wrap usage">
+      <h2 id="usage-title">使い方</h2>
+      <div class="grid2">
+        <div>
+          <h3>HTML に組み込む</h3>
+          <div class="code"><button type="button" class="copy" data-copy="snippet-html">コピー</button>
+<pre><code id="snippet-html">&lt;script type="module"&gt;
+  import 'drawio-md-popover';
+&lt;/script&gt;
+
+&lt;drawio-md src="./architecture.drawio.svg"&gt;&lt;/drawio-md&gt;</code></pre></div>
+          <h3>JS から使う</h3>
+          <div class="code"><button type="button" class="copy" data-copy="snippet-js">コピー</button>
+<pre><code id="snippet-js">import { mount } from 'drawio-md-popover';
+
+const diagram = await mount(container, {
+  svg: svgText,          // draw.io が書き出した SVG
+  baseUrl: '/docs/',     // 画像・md-src の基準
+  trigger: 'hover',
+});
+diagram.show('gateway'); // セル ID で開く</code></pre></div>
+        </div>
+        <div>
+          <h3>属性</h3>
+          <table class="attrs">
+            <thead><tr><th>属性</th><th>説明</th></tr></thead>
+            <tbody>
+              <tr><td><code>src</code></td><td>書き出した SVG のパス</td></tr>
+              <tr><td><code>xml-src</code></td><td>.drawio のパス（SVG に図のデータが無い場合）</td></tr>
+              <tr><td><code>base</code></td><td>Markdown 内の相対パスの基準（既定は src の場所）</td></tr>
+              <tr><td><code>trigger</code></td><td><code>hover</code>（既定）または <code>click</code></td></tr>
+              <tr><td><code>attr</code></td><td>Markdown のプロパティ名（既定 <code>md</code>）</td></tr>
+              <tr><td><code>src-attr</code></td><td>外部 .md を指すプロパティ名（既定 <code>md-src</code>）</td></tr>
+              <tr><td><code>placement</code></td><td>表示位置（既定 <code>right-start</code>）</td></tr>
+              <tr><td><code>no-badges</code></td><td>右上の目印を表示しない</td></tr>
+            </tbody>
+          </table>
+          <h3>見た目の調整</h3>
+          <div class="code"><button type="button" class="copy" data-copy="snippet-css">コピー</button>
+<pre><code id="snippet-css">drawio-md {
+  --dmp-accent: #ff7a1a;
+  --dmp-max-width: 420px;
+}
+drawio-md::part(popover) { border-radius: 4px; }</code></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="band foot">
+    <div class="wrap">サンプルの図・画像・数値はデモ用に作成したものです。</div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

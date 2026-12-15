@@ -1,0 +1,69 @@
+{
+  "name": "drawio-md-popover",
+  "version": "0.1.0",
+  "description": "draw.io の図のノードや矢印に書いた Markdown（画像つき）を、マウスオーバーでポップアップ表示する Web Component",
+  "keywords": [
+    "drawio",
+    "draw.io",
+    "diagrams.net",
+    "markdown",
+    "popover",
+    "tooltip",
+    "web-component",
+    "custom-element",
+    "svg",
+    "diagram"
+  ],
+  "author": "natsuto-kun",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/drawio-md-popover.umd.cjs",
+  "module": "./dist/drawio-md-popover.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/drawio-md-popover.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/drawio-md-popover.umd.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/drawio-md-popover.iife.js",
+  "jsdelivr": "./dist/drawio-md-popover.iife.js",
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode lib && tsc -p tsconfig.build.json && node scripts/build-cts.mjs",
+    "build:demo": "vite build --mode demo",
+    "preview": "vite preview --mode demo",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.4",
+    "dompurify": "^3.5.1",
+    "jsdom": "^31.0.1",
+    "marked": "^18.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

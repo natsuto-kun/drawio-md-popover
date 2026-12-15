@@ -1,0 +1,86 @@
+/*
+ * Shadow DOM 内のスタイル。外からは CSS カスタムプロパティと ::part() で調整できます。
+ *   drawio-md { --dmp-accent: #e8590c; }
+ *   drawio-md::part(popover) { border-radius: 4px; }
+ */
+:host {
+  --dmp-accent: #2f7de1;
+  --dmp-bg: light-dark(#ffffff, #1d2330);
+  --dmp-fg: light-dark(#1b2330, #e6e9ef);
+  --dmp-muted: light-dark(#5b6576, #9aa4b5);
+  --dmp-border: light-dark(#d9dee7, #343c4c);
+  --dmp-code-bg: light-dark(#f2f4f8, #262d3b);
+  --dmp-radius: 10px;
+  --dmp-max-width: 380px;
+  --dmp-font: system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  display: block;
+  position: relative;
+}
+:host([hidden]) { display: none; }
+
+.dmp-canvas { position: relative; line-height: 0; }
+.dmp-canvas > svg { display: block; margin: 0 auto; color-scheme: inherit !important; }
+.dmp-status { line-height: 1.5; font: 14px/1.5 var(--dmp-font); color: var(--dmp-muted); padding: 12px 0; }
+.dmp-status.dmp-error { color: #d33; }
+
+/* ノートのあるセル */
+.dmp-cell { cursor: pointer; outline: none; transition: filter .15s ease; }
+/* :hover だとコンテナ（親セル）まで光るので、JS が付ける .dmp-active で制御します */
+.dmp-cell.dmp-active,
+.dmp-cell:focus-visible {
+  filter: drop-shadow(0 0 1.5px var(--dmp-accent)) drop-shadow(0 0 5px color-mix(in srgb, var(--dmp-accent) 55%, transparent));
+}
+.dmp-cell.dmp-hover:not(.dmp-active) { filter: drop-shadow(0 0 1px var(--dmp-accent)); }
+.dmp-badge circle { fill: var(--dmp-accent); stroke: var(--dmp-bg); stroke-width: 1.5; }
+.dmp-badge path { stroke: #fff; stroke-width: 1.3; stroke-linecap: round; fill: none; }
+.dmp-badge { pointer-events: none; }
+
+/* ポップアップ */
+.dmp-popover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: var(--dmp-max-width);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--dmp-bg);
+  color: var(--dmp-fg);
+  border: 1px solid var(--dmp-border);
+  border-radius: var(--dmp-radius);
+  box-shadow: 0 12px 32px -8px rgb(10 20 40 / .28), 0 2px 6px rgb(10 20 40 / .1);
+  font: 14px/1.6 var(--dmp-font);
+  line-height: 1.6;
+  text-align: left;
+}
+.dmp-popover[hidden] { display: none; }
+.dmp-popover.dmp-in { animation: dmp-in .14s ease-out; }
+@keyframes dmp-in { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .dmp-popover.dmp-in { animation: none; }
+  .dmp-cell { transition: none; }
+}
+
+.dmp-body { padding: 14px 16px; }
+.dmp-body > :first-child { margin-top: 0; }
+.dmp-body > :last-child { margin-bottom: 0; }
+.dmp-body h1, .dmp-body h2, .dmp-body h3, .dmp-body h4 { line-height: 1.3; margin: 1em 0 .4em; }
+.dmp-body h1 { font-size: 1.25em; }
+.dmp-body h2 { font-size: 1.12em; }
+.dmp-body h3, .dmp-body h4 { font-size: 1em; }
+.dmp-body p, .dmp-body ul, .dmp-body ol, .dmp-body table, .dmp-body pre, .dmp-body blockquote { margin: .55em 0; }
+.dmp-body ul, .dmp-body ol { padding-left: 1.3em; }
+.dmp-body img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: .4em 0; }
+.dmp-body a { color: var(--dmp-accent); }
+.dmp-body code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--dmp-code-bg); padding: .1em .35em; border-radius: 4px; }
+.dmp-body pre { background: var(--dmp-code-bg); padding: 10px 12px; border-radius: 6px; overflow: auto; }
+.dmp-body pre code { background: none; padding: 0; }
+.dmp-body blockquote { border-left: 3px solid var(--dmp-accent); padding: 2px 0 2px 10px; color: var(--dmp-muted); }
+.dmp-body table { border-collapse: collapse; font-size: .92em; }
+.dmp-body th, .dmp-body td { border: 1px solid var(--dmp-border); padding: 4px 8px; text-align: left; }
+.dmp-body th { background: var(--dmp-code-bg); }
+.dmp-body hr { border: 0; border-top: 1px solid var(--dmp-border); }
+.dmp-loading, .dmp-error { color: var(--dmp-muted); }
+.dmp-error { color: #d33; }
