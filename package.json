@@ -16,6 +16,14 @@
   ],
   "author": "natsuto-kun",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/natsuto-kun/drawio-md-popover.git"
+  },
+  "homepage": "https://github.com/natsuto-kun/drawio-md-popover#readme",
+  "bugs": {
+    "url": "https://github.com/natsuto-kun/drawio-md-popover/issues"
+  },
   "type": "module",
   "main": "./dist/drawio-md-popover.umd.cjs",
   "module": "./dist/drawio-md-popover.js",
